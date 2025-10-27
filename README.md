@@ -1,5 +1,3 @@
-根据当前项目功能，我将为您重新生成 [REMAND.md](file:///Users/liwu/PycharmProjects/FileTransfer/REMAND.md) 文件内容。
-
 # 文件传输系统设计方案
 
 ## 系统概述
@@ -9,12 +7,12 @@
 ## 核心功能
 
 ### 1. 用户认证与权限控制
-- **用户注册与登录**：通过 [register()](file:///Users/liwu/PycharmProjects/FileTransfer/app.py#L352-L374) 和 [login()](file:///Users/liwu/PycharmProjects/FileTransfer/app.py#L329-L342) 实现用户注册和登录功能
-- **会话管理**：使用 Flask session 管理用户登录状态，通过 [session_check()](file:///Users/liwu/PycharmProjects/FileTransfer/app.py#L39-L40) 验证用户权限
+- **用户注册与登录**：通过 [register()](app.py#L352-L374) 和 [login()](/app.py#L329-L342) 实现用户注册和登录功能
+- **会话管理**：使用 Flask session 管理用户登录状态，通过 [session_check()](app.py#L39-L40) 验证用户权限
 - **权限控制**：所有文件管理操作都需要用户登录状态
 
 ### 2. 项目管理
-- **项目创建**：用户可以通过 [create_project()](file:///Users/liwu/PycharmProjects/FileTransfer/app.py#L291-L325) 创建独立的项目空间
+- **项目创建**：用户可以通过 [create_project()](app.py#L291-L325) 创建独立的项目空间
 - **项目隔离**：每个项目拥有独立的存储空间和文件管理
 - **项目访问控制**：通过项目密码保护项目访问权限
 - **项目删除**：支持安全删除整个项目及其所有文件
