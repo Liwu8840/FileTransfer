@@ -1,0 +1,837 @@
+/* static/css/index.css */
+
+/* 更新后的配色方案 */
+:root {
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --success-color: #4cc9f0;
+  --warning-color: #f72585;
+  --background-color: #f8f9fa;
+  --card-background: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --border-color: #e9ecef;
+  --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-medium: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* 容器样式 - 卡片化设计 */
+.container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  max-width: 1600px;
+  margin: 2rem auto;
+  gap: 2rem;
+  padding: 0 2rem 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar {
+  background: var(--card-background);
+  border-radius: 10px;
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem;
+  height: fit-content;
+  transition: all 0.3s ease;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-background);
+  border-radius: 10px;
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-medium);
+}
+
+/* 头部样式 */
+header {
+  background: var(--card-background);
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0 0 10px 10px;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* 项目列表样式 */
+#project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#project-list li {
+  margin-bottom: 0.5rem;
+}
+
+#project-list a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+#project-list a:hover,
+#project-list a.active {
+  background-color: rgba(67, 97, 238, 0.1);
+  color: var(--primary-color);
+  transform: translateX(5px);
+}
+
+/* 按钮样式 */
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+}
+
+button:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.header-actions button {
+  background: var(--primary-color);
+  color: white;
+}
+
+.header-actions button:hover {
+  background: var(--secondary-color);
+}
+
+/* 文件列表样式 */
+#file-container {
+  margin-top: 1rem;
+}
+
+/* 表格样式 */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  background-color: #f1f3f9;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover {
+  background-color: rgba(67, 97, 238, 0.05);
+}
+
+/* 目录项样式 */
+.directory-item {
+    background: var(--card-background);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* 修改目录容器的相对定位 */
+.directory-container {
+  position: relative;
+  min-height: 50px;
+}
+
+/* 修改目录容器标题和按钮的布局 */
+.card h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 调整创建文件夹按钮样式 */
+.directory-container .create-folder-btn {
+  position: relative;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  min-width: fit-content;
+  margin-left: 1rem;
+}
+
+.directory-container .create-folder-btn:hover {
+  background: var(--secondary-color);
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+.directory-container .create-folder-btn:active {
+  transform: translateY(0);
+}
+
+.directory-item:hover {
+  background-color: rgba(67, 97, 238, 0.1);
+  transform: translateX(5px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* 拖拽区域样式 */
+.drop-area {
+  background: var(--card-background);
+  border: 2px dashed #ced4da;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.drop-area:hover, .drop-area.dragover {
+  border-color: var(--primary-color);
+  background-color: rgba(67, 97, 238, 0.05);
+}
+
+.drop-area p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* 分页样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.pagination button.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* 搜索框样式 */
+#file-container input[type="text"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+#file-container input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .batch-operation-buttons {
+    flex-direction: column;
+  }
+}
+
+/* 文件分类按钮样式 */
+.file-categories {
+  margin-bottom: 1.5rem;
+}
+
+.category-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  background: #f1f3f9;
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+.category-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.category-btn:hover:not(.active) {
+  background: #e2e6f0;
+}
+
+/*悬浮窗*/
+/* 创建项目模态框样式 */
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background-color: var(--card-background);
+  margin: 10% auto;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-hover);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: var(--text-primary);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.password-input-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.password-input-container input {
+  flex: 1;
+}
+
+#generate-password {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 1rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+#generate-password:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#cancel-create {
+  background: #f8f9fa;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+#cancel-create:hover {
+  background: #e9ecef;
+}
+
+.form-actions button[type="submit"] {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.form-actions button[type="submit"]:hover {
+  background: var(--secondary-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 15% auto;
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .password-input-container {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
+
+.batch-operation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.batch-operation-buttons button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.batch-operation-buttons button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.batch-operation-buttons button:disabled:hover {
+  box-shadow: var(--shadow-light);
+}
+/* 添加目录项中的文件夹样式 */
+.directory-item .folder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.directory-item .folder-header span {
+    flex-grow: 1;
+}
+
+.directory-item .delete-folder-btn {
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
+.directory-item .delete-folder-btn:hover {
+    background: #d32f2f;
+}
+
+.directory-item .folder-drop-area {
+    background: var(--card-background);
+    border: 2px dashed #ced4da;
+    border-radius: 6px;
+    padding: 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.directory-item .folder-drop-area:hover,
+.directory-item .folder-drop-area.dragover {
+    border-color: var(--primary-color);
+    background-color: rgba(67, 97, 238, 0.05);
+}
+
+.directory-item .folder-drop-area p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* 简化按钮容器样式 */
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-color);
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.button-container button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+  border: none;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  min-width: fit-content;
+  flex: 0 1 auto;
+}
+
+.button-container button:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+.button-container button:active {
+  transform: translateY(0);
+}
+
+/* 批量删除按钮样式 */
+#batch-delete-btn {
+  background: #f8f9fa;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+#batch-delete-btn:not(:disabled) {
+  background: #ffc107;
+  color: #212529;
+  border: 1px solid #ffc107;
+}
+
+#batch-delete-btn:not(:disabled):hover {
+  background: #e0a800;
+  border-color: #d39e00;
+}
+
+#batch-delete-btn:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.6;
+}
+
+#batch-delete-btn:disabled:hover {
+  box-shadow: var(--shadow-light);
+  transform: none;
+}
+
+/* 删除项目按钮样式 */
+.delete-project-btn {
+  background: #e63946;
+  color: white;
+  border: 1px solid #d32f2f;
+}
+
+.delete-project-btn:hover {
+  background: #d32f2f;
+  border-color: #b71c1c;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .button-container {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .button-container button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.toggle-files-btn {
+    margin: 10px 0;
+    padding: 8px 16px;
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.toggle-files-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* 分页样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+  background: #e9ecef;
+  transform: translateY(-2px);
+}
+
+.pagination button.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.pagination button:active {
+  transform: translateY(0);
+}
+
+/* 文件夹内容区域 */
+.folder-content {
+    margin-top: 10px;
+    padding: 10px;
+    border-left: 2px solid #e9ecef;
+    background-color: #f8f9fa;
+}
+
+/* 文件夹拖拽区域 */
+.folder-drop-area {
+    background: var(--card-background);
+    border: 2px dashed #ced4da;
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.folder-drop-area:hover,
+.folder-drop-area.dragover {
+    border-color: var(--primary-color);
+    background-color: rgba(67, 97, 238, 0.05);
+}
+
+.folder-drop-area p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* 文件夹文件列表 */
+.folder-file-list {
+    margin-top: 1rem;
+}
+
+.folder-search-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.folder-files-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+.folder-files-table th,
+.folder-files-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.folder-files-table th {
+    background-color: #f1f3f9;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.folder-files-table tr:last-child td {
+    border-bottom: none;
+}
+
+.folder-files-table tr:hover {
+    background-color: rgba(67, 97, 238, 0.05);
+}
+
+/* 添加文件夹操作按钮样式 */
+.folder-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.download-folder-btn, .delete-folder-btn {
+    background: #f1f3f9;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.download-folder-btn:hover, .delete-folder-btn:hover {
+    background: #e2e6f0;
+    transform: translateY(-2px);
+}
+
+.delete-folder-btn {
+    background: #e63946;
+    color: white;
+    border: 1px solid #d32f2f;
+}
+
+.delete-folder-btn:hover {
+    background: #d32f2f;
+}

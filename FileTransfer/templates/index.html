@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目管理系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+  <header>
+    <h1>项目管理</h1>
+    <div class="header-actions">
+      <button onclick="createProject()">
+        创建项目
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="sidebar card">
+      <h2>项目列表</h2>
+      <ul id="project-list">
+        <!-- 项目列表将通过JavaScript动态加载 -->
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <div class="card">
+          <h2 id="directory-header">目录结构</h2>
+          <div id="directory-container" class="directory-container">
+            <!-- 目录结构将通过JavaScript动态加载 -->
+          </div>
+        </div>
+
+      <div class="card">
+        <h2>文件列表</h2>
+        <div id="file-container">
+          <!-- 文件列表将通过JavaScript动态加载 -->
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>文件上传</h2>
+        <div id="drop-area" class="drop-area">
+          <p>拖拽文件到此处上传</p>
+          <input type="file" id="file-input" multiple style="display: none;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project {{ project_id }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css" />
+  </head>
+  <body>
+    <header>
+      <a href="{{ url_for('index') }}">← Back</a>
+      <h1>Project {{ project_id }}</h1>
+    </header>
+
+    <section>
+      <h3>Stats</h3>
+      <ul>
+        <li>Total files: {{ total_files }}</li>
+        <li>Total size (bytes): {{ total_bytes }}</li>
+        <li>Total downloads: {{ total_downloads }}</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Search</h3>
+      <form method="get">
+        <input type="text" name="q" placeholder="filename contains..." value="{{ q }}" />
+        <select name="category">
+          <option value="" {% if not category_selected %}selected{% endif %}>All</option>
+          <option value="image" {% if category_selected=='image' %}selected{% endif %}>Image</option>
+          <option value="video" {% if category_selected=='video' %}selected{% endif %}>Video</option>
+          <option value="audio" {% if category_selected=='audio' %}selected{% endif %}>Audio</option>
+          <option value="document" {% if category_selected=='document' %}selected{% endif %}>Document</option>
+          <option value="other" {% if category_selected=='other' %}selected{% endif %}>Other</option>
+        </select>
+        <button type="submit">Filter</button>
+      </form>
+    </section>
+
+    <section>
+      <h3>Upload File</h3>
+      <form action="{{ url_for('upload_file', project_id=project_id) }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required />
+        <button type="submit">Upload</button>
+      </form>
+    </section>
+
+    <section>
+      <h3>Files</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Category</th>
+            <th>Size</th>
+            <th>Uploaded</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in files %}
+          <tr>
+            <td>{{ f.filename }}</td>
+            <td>{{ f.category }}</td>
+            <td>{{ f.size_bytes }}</td>
+            <td>{{ f.uploaded_at }}</td>
+            <td>
+              <a href="{{ url_for('download_file', project_id=project_id, file_id=f.id) }}">Download</a>
+              <form action="{{ url_for('api_create_share') }}" method="post" style="display:inline" onsubmit="return share(this)">
+                <input type="hidden" name="file_id" value="{{ f.id }}" />
+                <input type="number" name="expire_seconds" placeholder="expire(s)" min="0" />
+                <input type="number" name="max_downloads" placeholder="max" min="0" />
+                <button type="submit">Share</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5">No files yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </body>
+  <script>
+    async function share(form) {
+      const fd = new FormData(form);
+      const resp = await fetch(form.action, { method: 'POST', body: fd });
+      if (!resp.ok) return true;
+      const data = await resp.json();
+      prompt('Share link:', data.link);
+      return false;
+    }
+  </script>
+  </html>
+
+
